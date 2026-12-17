@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Kaveri Spice Pavilion — Cloud-Based Restaurant Menu and Ordering System built with HTML5, CSS3, and Vanilla JavaScript for OpenStack Ubuntu static hosting."
+  />
+  <title>Kaveri Spice Pavilion | Cloud Restaurant Menu &amp; Ordering</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23d35d1e'/%3E%3Cpath d='M9 22.5C9 17.25 13.03 13 18 13C22.97 13 27 17.25 27 22.5H9Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M18 9.5V12.5M7 25.5H29' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#menu-section">Skip to Menu</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kaveri Spice Pavilion Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.14" />
+            <path
+              d="M9 22.5C9 17.25 13.03 13 18 13C22.97 13 27 17.25 27 22.5H9Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M18 9.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="8.5" r="1.5" fill="currentColor" />
+            <path d="M7 25.5H29" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Kaveri Spice Pavilion</span>
+          <span class="brand-tagline">Mysuru Heritage · Cloud Kitchen</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#menu-section" class="nav-link">Menu (10)</a>
+        <a href="#order-panel" class="nav-link">Cart &amp; Checkout</a>
+        <a href="#project-info" class="nav-link">Cloud Project</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-pill-btn"
+          id="header-cart-btn"
+          aria-label="Jump to shopping cart"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path
+              d="M3 4H5.2L7.4 14.2C7.6 15.1 8.4 15.8 9.3 15.8H18.2C19.1 15.8 19.9 15.2 20.1 14.3L21.5 8H6.1"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="9.5" cy="19.5" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="19.5" r="1.5" fill="currentColor" />
+          </svg>
+          <span>Cart</span>
+          <span class="cart-count-badge" id="header-cart-count">0</span>
+          <span class="cart-total-preview" id="header-cart-total">₹0.00</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Open Daily · 11:00 AM – 11:00 PM · Dine-In, Takeaway &amp; Delivery
+          </div>
+          <h1>Authentic Indian Flavours, Ordered Seamlessly.</h1>
+          <p class="hero-lead">
+            From charcoal-smoked Paneer Tikka and crisp Mysore Masala Dosa to slow-cooked
+            Hyderabadi Dum Biryani—explore our curated 10-dish signature menu, customize
+            your cart in real time, and generate an instant GST-ready bill.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#menu-section" class="btn btn-primary">Explore 10 Signature Dishes</a>
+            <a href="#order-panel" class="btn btn-secondary">Go to Cart &amp; Bill</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Signature Menu</dt>
+              <dd>10 Curated Dishes</dd>
+            </div>
+            <div>
+              <dt>Billing Currency</dt>
+              <dd>Indian Rupee (INR)</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Static Cloud Web App</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-feature-card" aria-label="Chef's Highlight">
+          <div class="hero-card-badge">Chef's Cloud Special</div>
+          <img
+            src="assets/images/hyderabadi-biryani.jpg"
+            alt="Steaming Hyderabadi Dum Biryani served in an earthen clay pot"
+            class="hero-card-img"
+          />
+          <div class="hero-card-body">
+            <div class="hero-card-meta">
+              <span class="diet-pill diet-nonveg">Non-Veg</span>
+              <span>Rice &amp; Biryani</span>
+            </div>
+            <h2>Hyderabadi Dum Biryani</h2>
+            <p>Long-grain saffron basmati rice slow-cooked under dum with aromatic spices &amp; raita.</p>
+            <div class="hero-card-footer">
+              <span class="price-tag">₹320</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-quick-add="5"
+              >
+                + Quick Add
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Main Ordering Workspace -->
+    <section class="workspace-section" id="menu-section">
+      <div class="container workspace-layout">
+        <!-- Left Column: Menu Controls & 10 Food Cards -->
+        <div class="menu-column">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">Curated Kitchen Selection</span>
+              <h2>Our 10 Signature Dishes</h2>
+            </div>
+            <p class="section-subtitle" id="menu-result-summary">
+              Showing all 10 dishes
+            </p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="menu-controls" aria-label="Menu Filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="menu-search"
+                placeholder="Search dosa, paneer, biryani, lassi..."
+                aria-label="Search menu items"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="search-clear-btn hidden"
+                aria-label="Clear search"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="diet-filter-group" role="group" aria-label="Dietary preference">
+              <button type="button" class="diet-btn active" data-diet="all">All</button>
+              <button type="button" class="diet-btn" data-diet="veg">
+                <span class="fssai-dot veg" aria-hidden="true"></span>Veg
+              </button>
+              <button type="button" class="diet-btn" data-diet="non-veg">
+                <span class="fssai-dot nonveg" aria-hidden="true"></span>Non-Veg
+              </button>
+            </div>
+          </div>
+
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Food categories">
+            <button type="button" class="category-tab active" data-category="All" role="tab" aria-selected="true">
+              All (10)
+            </button>
+            <button type="button" class="category-tab" data-category="Starters" role="tab" aria-selected="false">
+              Starters
+            </button>
+            <button type="button" class="category-tab" data-category="South Indian" role="tab" aria-selected="false">
+              South Indian
+            </button>
+            <button type="button" class="category-tab" data-category="Main Course" role="tab" aria-selected="false">
+              Main Course
+            </button>
+            <button type="button" class="category-tab" data-category="Rice & Biryani" role="tab" aria-selected="false">
+              Rice &amp; Biryani
+            </button>
+            <button type="button" class="category-tab" data-category="Breads" role="tab" aria-selected="false">
+              Breads
+            </button>
+            <button type="button" class="category-tab" data-category="Desserts & Drinks" role="tab" aria-selected="false">
+              Desserts &amp; Drinks
+            </button>
+          </div>
+
+          <!-- Food Cards Grid -->
+          <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+          <!-- Friendly Empty Filter State -->
+          <div class="empty-filter-state hidden" id="empty-filter-state">
+            <h3>No dishes match your filter</h3>
+            <p>Try clearing your search term or switching back to all categories.</p>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">
+              Show All 10 Dishes
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Cart, Totals & Checkout Form -->
+        <aside class="cart-column" id="order-panel" aria-label="Shopping Cart and Checkout">
+          <div class="cart-card">
+            <div class="cart-card-header">
+              <div>
+                <span class="section-kicker">Your Order</span>
+                <h2>Order Cart</h2>
+              </div>
+              <button
+                type="button"
+                class="text-danger-btn hidden"
+                id="clear-cart-btn"
+              >
+                Clear Cart
+              </button>
+            </div>
+
+            <!-- Inline Clear Cart Confirmation -->
+            <div class="inline-confirm hidden" id="clear-cart-confirm" role="alert">
+              <p>Remove all items from your cart?</p>
+              <div class="inline-confirm-actions">
+                <button type="button" class="btn btn-danger btn-xs" id="confirm-clear-yes">
+                  Yes, Clear
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="confirm-clear-no">
+                  Keep Items
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div class="empty-cart-state" id="empty-cart-state">
+              <div class="empty-cart-illustration" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                  <circle cx="32" cy="34" r="20" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 4" />
+                  <path d="M18 36C18 28.27 24.27 22 32 22C39.73 22 46 28.27 46 36H18Z" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M14 40H50" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="32" cy="18" r="2.2" fill="currentColor" />
+                </svg>
+              </div>
+              <h3>Your cart is currently empty</h3>
+              <p>
+                Select delicious Indian dishes from the menu to start building your order.
+              </p>
+              <a href="#menu-section" class="btn btn-secondary btn-sm">Browse Menu</a>
+            </div>
+
+            <!-- Cart Items List -->
+            <ul class="cart-items-list hidden" id="cart-items-list" aria-label="Selected food items"></ul>
+
+            <!-- Live Totals Summary -->
+            <div class="bill-breakdown hidden" id="bill-breakdown">
+              <div class="bill-row">
+                <span>Items Subtotal (<span id="summary-item-count">0</span>)</span>
+                <span id="subtotal-amount">₹0.00</span>
+              </div>
+              <div class="bill-row">
+                <span>CGST (2.5%)</span>
+                <span id="cgst-amount">₹0.00</span>
+              </div>
+              <div class="bill-row">
+                <span>SGST (2.5%)</span>
+                <span id="sgst-amount">₹0.00</span>
+              </div>
+              <div class="bill-row" id="delivery-fee-row">
+                <span>Packaging &amp; Delivery</span>
+                <span id="delivery-fee-amount">₹0.00</span>
+              </div>
+              <div class="bill-divider"></div>
+              <div class="bill-row bill-grand-total">
+                <span>Grand Total</span>
+                <span id="grand-total-amount">₹0.00</span>
+              </div>
+            </div>
+
+            <!-- Customer Checkout Form -->
+            <form class="checkout-form" id="checkout-form" novalidate>
+              <h3 class="form-section-title">Customer &amp; Order Details</h3>
+
+              <div class="form-alert hidden" id="form-alert" role="alert"></div>
+
+              <div class="field-group">
+                <label class="field-label">Order Type</label>
+                <div class="order-type-grid" role="radiogroup" aria-label="Order Type">
+                  <label class="order-type-option">
+                    <input type="radio" name="orderType" value="Dine-In" checked />
+                    <span>Dine-In</span>
+                  </label>
+                  <label class="order-type-option">
+                    <input type="radio" name="orderType" value="Takeaway" />
+                    <span>Takeaway</span>
+                  </label>
+                  <label class="order-type-option">
+                    <input type="radio" name="orderType" value="Delivery" />
+                    <span>Delivery</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-name" class="field-label">
+                  Full Name <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="customerName"
+                  placeholder="e.g., Jeevan M.S."
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="error-customer-name" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-phone" class="field-label">
+                  Mobile Number <span class="req">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  name="customerPhone"
+                  placeholder="10-digit mobile (e.g., 9876543210)"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field-error" id="error-customer-phone" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group" id="table-field-group">
+                <label for="table-number" class="field-label">
+                  Table Number <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="table-number"
+                  name="tableNumber"
+                  placeholder="e.g., T-04 (Tables 1 to 25)"
+                  maxlength="10"
+                />
+                <span class="field-error" id="error-table-number" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group hidden" id="pickup-field-group">
+                <label for="pickup-slot" class="field-label">
+                  Preferred Pickup Time <span class="req">*</span>
+                </label>
+                <select id="pickup-slot" name="pickupSlot">
+                  <option value="">Select pickup window</option>
+                  <option value="In 15 Minutes">In 15 Minutes</option>
+                  <option value="In 30 Minutes">In 30 Minutes</option>
+                  <option value="In 45 Minutes">In 45 Minutes</option>
+                  <option value="In 1 Hour">In 1 Hour</option>
+                </select>
+                <span class="field-error" id="error-pickup-slot" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group hidden" id="address-field-group">
+                <label for="delivery-address" class="field-label">
+                  Delivery Address <span class="req">*</span>
+                </label>
+                <textarea
+                  id="delivery-address"
+                  name="deliveryAddress"
+                  rows="2"
+                  placeholder="Door no., street, landmark in Mysuru..."
+                  maxlength="200"
+                ></textarea>
+                <span class="field-error" id="error-delivery-address" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="payment-method" class="field-label">Payment Mode</label>
+                <select id="payment-method" name="paymentMethod">
+                  <option value="UPI / QR at Counter">UPI / QR at Counter</option>
+                  <option value="Cash on Counter / Delivery">Cash on Counter / Delivery</option>
+                  <option value="Card Payment">Card Payment</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="special-notes" class="field-label">
+                  Cooking Instructions <span class="optional">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="special-notes"
+                  name="specialNotes"
+                  placeholder="e.g., Less spicy, extra raita"
+                  maxlength="120"
+                />
+                <span class="field-error" id="error-special-notes" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="checkout-submit-btn">
+                Place Order &amp; Generate Bill
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Cloud Computing Mini Project Context -->
+    <section class="project-info-section" id="project-info">
+      <div class="container">
+        <div class="project-card">
+          <div class="project-card-main">
+            <span class="section-kicker">Academic Cloud Project</span>
+            <h2>Cloud-Based Restaurant Menu &amp; Ordering System</h2>
+            <p>
+              Designed as a zero-dependency static web application using pure HTML5, CSS3, and
+              vanilla JavaScript, ready to be served on an Ubuntu Virtual Machine inside an
+              OpenStack DevStack environment via Apache HTTP Server or Nginx.
+            </p>
+            <div class="arch-pills">
+              <span>HTML5 Semantic UI</span>
+              <span>CSS3 Responsive Grid &amp; Print</span>
+              <span>Vanilla JS Cart Engine</span>
+              <span>Local Image Assets</span>
+              <span>Apache2 / Nginx Ready</span>
+            </div>
+          </div>
+
+          <dl class="project-meta-grid">
+            <div>
+              <dt>Student Name</dt>
+              <dd>Jeevan M.S.</dd>
+            </div>
+            <div>
+              <dt>USN</dt>
+              <dd>4MH24CA020</dd>
+            </div>
+            <div>
+              <dt>Institution</dt>
+              <dd>Maharaja Institute of Technology Mysore</dd>
+            </div>
+            <div>
+              <dt>Course &amp; Target</dt>
+              <dd>5th Sem Cloud Computing · OpenStack Ubuntu VM</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Kaveri Spice Pavilion</strong> · Cloud Computing Mini Project by Jeevan M.S. (4MH24CA020),
+        Maharaja Institute of Technology Mysore.
+      </p>
+      <p class="footer-note">
+        100% Static Client-Side Application · All prices in Indian Rupees (INR) · 5% GST applicable.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Cart Bar -->
+  <div class="mobile-cart-bar hidden" id="mobile-cart-bar">
+    <div class="mobile-cart-info">
+      <span id="mobile-cart-count">0 items</span>
+      <strong id="mobile-cart-total">₹0.00</strong>
+    </div>
+    <a href="#order-panel" class="btn btn-primary btn-sm">View Order &amp; Checkout</a>
+  </div>
+
+  <!-- Order Confirmation & Print-Friendly Bill Modal -->
+  <div
+    class="modal-backdrop hidden"
+    id="order-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-confirmation-title"
+  >
+    <div class="modal-dialog">
+      <div class="modal-screen-actions no-print">
+        <div class="confirmation-banner">
+          <span class="confirm-check" aria-hidden="true">&#10003;</span>
+          <div>
+            <h2 id="modal-confirmation-title">Order Confirmed!</h2>
+            <p id="confirmation-subtitle">
+              Thank you! Your order has been received and your bill is ready below.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="modal-close-btn"
+          aria-label="Close order confirmation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Printable Bill Sheet -->
+      <article class="printable-bill" id="printable-bill">
+        <header class="bill-header">
+          <div class="bill-brand">
+            <h3>Kaveri Spice Pavilion</h3>
+            <p>Authentic Indian Kitchen · Mysuru, Karnataka</p>
+            <p class="bill-gstin">GSTIN: 29AAACK1234F1Z5 · Tax Invoice / Order Summary</p>
+          </div>
+          <div class="bill-order-meta">
+            <p><strong>Order ID:</strong> <span id="bill-order-id">KSP-0000</span></p>
+            <p><strong>Date:</strong> <span id="bill-order-date">--</span></p>
+            <p><strong>Type:</strong> <span id="bill-order-type">--</span></p>
+          </div>
+        </header>
+
+        <section class="bill-customer-box">
+          <div><strong>Customer:</strong> <span id="bill-customer-name">--</span></div>
+          <div><strong>Mobile:</strong> <span id="bill-customer-phone">--</span></div>
+          <div><strong>Destination:</strong> <span id="bill-customer-destination">--</span></div>
+          <div><strong>Payment:</strong> <span id="bill-payment-method">--</span></div>
+          <div class="bill-notes-row hidden" id="bill-notes-row">
+            <strong>Instructions:</strong> <span id="bill-special-notes">--</span>
+          </div>
+        </section>
+
+        <table class="bill-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item Name</th>
+              <th class="num">Qty</th>
+              <th class="num">Rate</th>
+              <th class="num">Item Total</th>
+            </tr>
+          </thead>
+          <tbody id="bill-items-tbody"></tbody>
+        </table>
+
+        <div class="bill-totals-box">
+          <div class="bill-total-line">
+            <span>Items Subtotal</span>
+            <span id="bill-subtotal">₹0.00</span>
+          </div>
+          <div class="bill-total-line">
+            <span>CGST (2.5%)</span>
+            <span id="bill-cgst">₹0.00</span>
+          </div>
+          <div class="bill-total-line">
+            <span>SGST (2.5%)</span>
+            <span id="bill-sgst">₹0.00</span>
+          </div>
+          <div class="bill-total-line">
+            <span>Packaging &amp; Delivery</span>
+            <span id="bill-delivery">₹0.00</span>
+          </div>
+          <div class="bill-total-line bill-final-line">
+            <strong>Grand Total</strong>
+            <strong id="bill-grand-total">₹0.00</strong>
+          </div>
+        </div>
+
+        <footer class="bill-footer">
+          <p>Thank you for ordering with Kaveri Spice Pavilion!</p>
+          <p class="bill-project-credit">
+            Cloud Computing Mini Project · Jeevan M.S. (4MH24CA020) · MIT Mysore
+          </p>
+        </footer>
+      </article>
+
+      <div class="modal-footer-actions no-print">
+        <button type="button" class="btn btn-secondary" id="print-bill-btn">
+          Print Bill
+        </button>
+        <button type="button" class="btn btn-primary" id="new-order-btn">
+          Start New Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container no-print" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

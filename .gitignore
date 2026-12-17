@@ -1,0 +1,7 @@
+# Exclude binary project report documents from cloud deployment repo
+*.docx
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
